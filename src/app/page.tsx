@@ -22,6 +22,29 @@ import Snowfall from '@/components/Snowfall'
 
 const FOOD_EMOJIS = ['☕','🍵','🥤','🍰','🥐','🍳','🍽️','🧁','🍹','🍴','🍕','🍔','🍟','🌭','🥗','🍩','🍪','🍦','🥪','🌮']
 
+const testCategories: Category[] = [
+  { id: 1, name: 'Кофе', icon: '☕', sort_order: 1, created_at: new Date().toISOString() },
+  { id: 2, name: 'Чай', icon: '🍵', sort_order: 2, created_at: new Date().toISOString() },
+  { id: 3, name: 'Напитки', icon: '🥤', sort_order: 3, created_at: new Date().toISOString() },
+  { id: 4, name: 'Выпечка', icon: '🥐', sort_order: 4, created_at: new Date().toISOString() },
+  { id: 5, name: 'Десерты', icon: '🍰', sort_order: 5, created_at: new Date().toISOString() },
+]
+
+const testItems: Item[] = [
+  { id: 1, name: 'Эспрессо', description: 'Крепкий черный кофе', price: 120, category_id: 1, image_url: null, available: true, sort_order: 1, modifier_groups: [], created_at: new Date().toISOString() },
+  { id: 2, name: 'Капучино', description: 'Кофе с молочной пеной', price: 150, category_id: 1, image_url: null, available: true, sort_order: 2, modifier_groups: [], created_at: new Date().toISOString() },
+  { id: 3, name: 'Латте', description: 'Кофе с молоком', price: 160, category_id: 1, image_url: null, available: true, sort_order: 3, modifier_groups: [], created_at: new Date().toISOString() },
+  { id: 4, name: 'Американо', description: 'Эспрессо с горячей водой', price: 130, category_id: 1, image_url: null, available: true, sort_order: 4, modifier_groups: [], created_at: new Date().toISOString() },
+  { id: 5, name: 'Зелёный чай', description: 'Свежезаваренный зелёный чай', price: 100, category_id: 2, image_url: null, available: true, sort_order: 1, modifier_groups: [], created_at: new Date().toISOString() },
+  { id: 6, name: 'Чёрный чай', description: 'Крепкий чёрный чай', price: 100, category_id: 2, image_url: null, available: true, sort_order: 2, modifier_groups: [], created_at: new Date().toISOString() },
+  { id: 7, name: 'Апельсиновый фреш', description: 'Свежевыжатый апельсиновый сок', price: 180, category_id: 3, image_url: null, available: true, sort_order: 1, modifier_groups: [], created_at: new Date().toISOString() },
+  { id: 8, name: 'Смузи Манго', description: 'Питательный смузи с манго', price: 200, category_id: 3, image_url: null, available: true, sort_order: 2, modifier_groups: [], created_at: new Date().toISOString() },
+  { id: 9, name: 'Круассан', description: 'Хрустящий французский круассан', price: 110, category_id: 4, image_url: null, available: true, sort_order: 1, modifier_groups: [], created_at: new Date().toISOString() },
+  { id: 10, name: 'Булочка с изюмом', description: 'Мягкая булочка с сладким изюмом', price: 90, category_id: 4, image_url: null, available: true, sort_order: 2, modifier_groups: [], created_at: new Date().toISOString() },
+  { id: 11, name: 'Шоколадный торт', description: 'Нежный торт с тройным шоколадом', price: 250, category_id: 5, image_url: null, available: true, sort_order: 1, modifier_groups: [], created_at: new Date().toISOString() },
+  { id: 12, name: 'Маффин черника', description: 'Маффин с ароматной черникой', price: 140, category_id: 5, image_url: null, available: true, sort_order: 2, modifier_groups: [], created_at: new Date().toISOString() },
+]
+
 export default function MenuPage() {
   const [categories, setCategories] = useState<Category[]>([])
   const [items, setItems] = useState<Item[]>([])
@@ -50,30 +73,6 @@ export default function MenuPage() {
 
   // Загрузка данных напрямую из Supabase
   const loadData = useCallback(async () => {
-    // Тестовые данные (используются как fallback)
-    const testCategories: Category[] = [
-      { id: 1, name: 'Кофе', icon: '☕', sort_order: 1, created_at: new Date().toISOString() },
-      { id: 2, name: 'Чай', icon: '🍵', sort_order: 2, created_at: new Date().toISOString() },
-      { id: 3, name: 'Напитки', icon: '🥤', sort_order: 3, created_at: new Date().toISOString() },
-      { id: 4, name: 'Выпечка', icon: '🥐', sort_order: 4, created_at: new Date().toISOString() },
-      { id: 5, name: 'Десерты', icon: '🍰', sort_order: 5, created_at: new Date().toISOString() },
-    ]
-
-    const testItems: Item[] = [
-      { id: 1, name: 'Эспрессо', description: 'Крепкий черный кофе', price: 120, category_id: 1, image_url: null, available: true, sort_order: 1, modifier_groups: [], created_at: new Date().toISOString() },
-      { id: 2, name: 'Капучино', description: 'Кофе с молочной пеной', price: 150, category_id: 1, image_url: null, available: true, sort_order: 2, modifier_groups: [], created_at: new Date().toISOString() },
-      { id: 3, name: 'Латте', description: 'Кофе с молоком', price: 160, category_id: 1, image_url: null, available: true, sort_order: 3, modifier_groups: [], created_at: new Date().toISOString() },
-      { id: 4, name: 'Американо', description: 'Эспрессо с горячей водой', price: 130, category_id: 1, image_url: null, available: true, sort_order: 4, modifier_groups: [], created_at: new Date().toISOString() },
-      { id: 5, name: 'Зелёный чай', description: 'Свежезаваренный зелёный чай', price: 100, category_id: 2, image_url: null, available: true, sort_order: 1, modifier_groups: [], created_at: new Date().toISOString() },
-      { id: 6, name: 'Чёрный чай', description: 'Крепкий чёрный чай', price: 100, category_id: 2, image_url: null, available: true, sort_order: 2, modifier_groups: [], created_at: new Date().toISOString() },
-      { id: 7, name: 'Апельсиновый фреш', description: 'Свежевыжатый апельсиновый сок', price: 180, category_id: 3, image_url: null, available: true, sort_order: 1, modifier_groups: [], created_at: new Date().toISOString() },
-      { id: 8, name: 'Смузи Манго', description: 'Питательный смузи с манго', price: 200, category_id: 3, image_url: null, available: true, sort_order: 2, modifier_groups: [], created_at: new Date().toISOString() },
-      { id: 9, name: 'Круассан', description: 'Хрустящий французский круассан', price: 110, category_id: 4, image_url: null, available: true, sort_order: 1, modifier_groups: [], created_at: new Date().toISOString() },
-      { id: 10, name: 'Булочка с изюмом', description: 'Мягкая булочка с сладким изюмом', price: 90, category_id: 4, image_url: null, available: true, sort_order: 2, modifier_groups: [], created_at: new Date().toISOString() },
-      { id: 11, name: 'Шоколадный торт', description: 'Нежный торт с тройным шоколадом', price: 250, category_id: 5, image_url: null, available: true, sort_order: 1, modifier_groups: [], created_at: new Date().toISOString() },
-      { id: 12, name: 'Маффин черника', description: 'Маффин с ароматной черникой', price: 140, category_id: 5, image_url: null, available: true, sort_order: 2, modifier_groups: [], created_at: new Date().toISOString() },
-    ]
-
     // Проверяем наличие валидных Supabase переменных
     const hasValidKeys = process.env.NEXT_PUBLIC_SUPABASE_URL &&
                          !process.env.NEXT_PUBLIC_SUPABASE_URL.includes('placeholder') &&
@@ -109,6 +108,33 @@ export default function MenuPage() {
     }
   }, [])
 
+  // Если в базе нет категорий (показаны тестовые данные), записываем их в Supabase,
+  // чтобы у блюд были реальные category_id и сохранение не падало на внешнем ключе
+  const seedIfEmpty = useCallback(async () => {
+    try {
+      const { count } = await supabase.from('categories').select('id', { count: 'exact', head: true })
+      if ((count ?? 0) > 0) return false
+      const { data: newCats, error: cErr } = await supabase
+        .from('categories')
+        .insert(testCategories.map(({ name, icon, sort_order }) => ({ name, icon, sort_order })))
+        .select()
+      if (cErr || !newCats) return false
+      const idMap = new Map<number, number>()
+      testCategories.forEach(tc => {
+        const real = newCats.find((c: Category) => c.name === tc.name)
+        if (real) idMap.set(tc.id, real.id)
+      })
+      await supabase.from('items').insert(
+        testItems.map(({ name, description, price, category_id, image_url, available, sort_order, modifier_groups }) => ({
+          name, description, price, category_id: idMap.get(category_id), image_url, available, sort_order, modifier_groups,
+        })).filter(i => i.category_id)
+      )
+      return true
+    } catch {
+      return false
+    }
+  }, [])
+
   useEffect(() => {
     loadData()
     
@@ -125,6 +151,7 @@ export default function MenuPage() {
 
     supabase.auth.getSession().then(({ data }) => {
       setIsAuthenticated(Boolean(data.session))
+      if (data.session) seedIfEmpty().then(done => { if (done) loadData() })
     }).catch(() => {
       // Ошибка подключения к auth
     })
@@ -132,10 +159,11 @@ export default function MenuPage() {
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
       const authed = Boolean(session)
       setIsAuthenticated(authed)
+      if (authed) setTimeout(() => { seedIfEmpty().then(done => { if (done) loadData() }) }, 0)
       if (!authed) setMode('view')
     })
     return () => subscription?.unsubscribe()
-  }, [loadData])
+  }, [loadData, seedIfEmpty])
 
   const saveSettings = async (next: SiteSettingsState) => {
     try {
