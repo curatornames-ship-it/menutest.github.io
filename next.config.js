@@ -1,11 +1,10 @@
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '/menutest.github.io'
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'export',
   trailingSlash: true,
-  basePath,
-  assetPrefix: basePath || undefined,
+  // Для GitHub Pages project repository menutest.github.io
+  // на аккаунте curatornames-ship-it нужен basePath
+  basePath: '/menutest.github.io',
   images: {
     unoptimized: true,
   },
