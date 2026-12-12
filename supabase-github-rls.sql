@@ -38,7 +38,18 @@ create policy "Authenticated can manage site settings"
   using (true)
   with check (true);
 
--- 4. Права на загрузку и удаление фото в bucket "photos" для авторизованного администратора
+-- 4. Bucket "photos" (публичный, до 5 МБ, только изображения)
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('photos', 'photos', true, 5242880, array['image/jpeg','image/png','image/webp','image/gif'])
+on conflict (id) do update set public = true;
+
+-- Публичное чтение фото
+drop policy if exists "Public can view photos" on storage.objects;
+create policy "Public can view photos"
+  on storage.objects for select
+  using (bucket_id = 'photos');
+
+-- Права на загрузку и удаление фото в bucket "photos" для авторизованного администратора
 drop policy if exists "Authenticated can upload photos" on storage.objects;
 create policy "Authenticated can upload photos"
   on storage.objects for insert
