@@ -274,7 +274,14 @@ export default function MenuPage() {
       {/* HEADER */}
       <header className="header">
         <div className="header-logo">
-          <span id="header-cup" className={`cup${cupAnimating ? ' animating' : ''}`}>{cupEmoji}</span>
+          <span
+            id="header-cup"
+            className={`cup${cupAnimating ? ' animating' : ''}`}
+            onClick={requestEditMode}
+            role="button"
+            aria-label="Админка"
+            style={{ cursor: 'pointer', userSelect: 'none' }}
+          >{cupEmoji}</span>
           <div>
             <div className="name">{settings.cafeName}</div>
             <div className="sub">{settings.cafeSubtitle}</div>
@@ -283,13 +290,6 @@ export default function MenuPage() {
         <div className="header-actions">
           <button className="btn-mode" onClick={() => setShowContacts(true)} title="Контакты">
             <span>📞</span> Контакты
-          </button>
-          <span className={`mode-badge ${mode}`}>{mode === 'edit' ? 'Редактор' : 'Просмотр'}</span>
-          <button className={`btn-mode${mode === 'view' ? ' active' : ''}`} onClick={() => mode !== 'view' && setMode('view')}>
-            <span>👁</span> Меню
-          </button>
-          <button className={`btn-mode${mode === 'edit' ? ' active' : ''}`} onClick={requestEditMode}>
-            <span>✏️</span> Редактор
           </button>
           {mode === 'edit' && (
             <>
