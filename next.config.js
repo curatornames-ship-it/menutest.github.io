@@ -1,4 +1,5 @@
-/** @type {import('next').NextConfig} */\nconst nextConfig = {
+/** @type {import('next').NextConfig} */
+const nextConfig = {
   output: 'export',
   trailingSlash: true,
   // basePath только для продакшена (GitHub Pages)
