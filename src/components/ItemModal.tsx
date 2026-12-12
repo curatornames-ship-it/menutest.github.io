@@ -78,15 +78,21 @@ export default function ItemModal({ item, categories, defaultCategoryId, onSave,
       modifier_groups: mods,
     }
 
-    const { data, error } = item
-      ? await supabase.from('items').update(body).eq('id', item.id).select().single()
-      : await supabase.from('items').insert(body).select().single()
+    let result = item
+      ? await supabase.from('items').update(body).eq('id', item.id).select()
+      : await supabase.from('items').insert(body).select()
+
+    // Если такой записи нет в базе (например, тестовая карточка), создаём новую
+    if (item && !result.error && (!result.data || result.data.length === 0)) {
+      result = await supabase.from('items').insert(body).select()
+    }
 
     setSaving(false)
-    if (!error && data) {
-      onSave(data as Item)
+    const saved = result.data && result.data[0]
+    if (!result.error && saved) {
+      onSave(saved as Item)
     } else {
-      showToast('Ошибка сохранения: ' + (error?.message || 'нет прав'), 'error')
+      showToast('Ошибка сохранения: ' + (result.error?.message || 'нет прав на запись'), 'error')
     }
   }
 

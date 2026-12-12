@@ -67,3 +67,22 @@ create policy "Authenticated can delete photos"
   on storage.objects for delete
   to authenticated
   using (bucket_id = 'photos');
+
+-- =============================================
+-- Права на таблицы и последовательности (иначе "permission denied for table ...")
+-- =============================================
+grant usage on schema public to anon, authenticated;
+grant select on categories, items, site_settings to anon;
+grant select, insert, update, delete on categories, items, site_settings to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
+
+-- Политики для записи в items и site_settings (администратор)
+drop policy if exists "Authenticated can manage items" on items;
+create policy "Authenticated can manage items"
+  on items for all to authenticated
+  using (true) with check (true);
+
+drop policy if exists "Authenticated can manage site_settings" on site_settings;
+create policy "Authenticated can manage site_settings"
+  on site_settings for all to authenticated
+  using (true) with check (true);
