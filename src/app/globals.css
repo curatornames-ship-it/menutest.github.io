@@ -281,7 +281,6 @@ body::before {
   position: relative; 
   cursor: pointer;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-  animation: slideUp .4s ease-out;
 }
 
 @keyframes slideUp {
@@ -1091,19 +1090,18 @@ input[type=file] { display: none; }
 
 /* SNOW SHAKE ANIMATION */
 @keyframes snow-shake {
-  0% { transform: translateX(0) rotate(0deg); }
-  10% { transform: translateX(-4px) rotate(-1.5deg); }
-  20% { transform: translateX(4px) rotate(1.5deg); }
-  30% { transform: translateX(-3px) rotate(-1deg); }
-  40% { transform: translateX(3px) rotate(1deg); }
-  50% { transform: translateX(-2px) rotate(-0.5deg); }
-  60% { transform: translateX(2px) rotate(0.5deg); }
-  70% { transform: translateX(-1px) rotate(0deg); }
-  100% { transform: translateX(0) rotate(0deg); }
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  10% { translate: -4px 0; rotate: -1.5deg; }
+  20% { translate: 4px 0; rotate: 1.5deg; }
+  30% { translate: -3px 0; rotate: -1deg; }
+  40% { translate: 3px 0; rotate: 1deg; }
+  50% { translate: -2px 0; rotate: -0.5deg; }
+  60% { translate: 2px 0; rotate: 0.5deg; }
+  70% { translate: -1px 0; rotate: 0deg; }
 }
 
 .snow-shake {
-  animation: snow-shake 0.4s cubic-bezier(.68, -.55, .265, 1.55) 1 !important;
+  animation: snow-shake 0.4s ease-in-out 1;
 }
 
 /* RESPONSIVE */
