@@ -65,6 +65,19 @@ export default function MenuPage() {
   const [cupAnimating, setCupAnimating] = useState(false)
   const [loading, setLoading] = useState(true)
   const mainRef = useRef<HTMLDivElement>(null)
+  const cupTapsRef = useRef<{ count: number; last: number }>({ count: 0, last: 0 })
+
+  // Тройной тап по эмодзи в шапке открывает админку
+  function handleCupTap() {
+    const now = Date.now()
+    const t = cupTapsRef.current
+    t.count = now - t.last < 600 ? t.count + 1 : 1
+    t.last = now
+    if (t.count >= 3) {
+      t.count = 0
+      requestEditMode()
+    }
+  }
 
   const showToast = useCallback((msg: string, type?: string) => {
     setToast({ msg, type })
@@ -277,10 +290,9 @@ export default function MenuPage() {
           <span
             id="header-cup"
             className={`cup${cupAnimating ? ' animating' : ''}`}
-            onClick={requestEditMode}
-            role="button"
-            aria-label="Админка"
-            style={{ cursor: 'pointer', userSelect: 'none' }}
+            onClick={handleCupTap}
+            role="presentation"
+            style={{ cursor: 'default', userSelect: 'none' }}
           >{cupEmoji}</span>
           <div>
             <div className="name">{settings.cafeName}</div>
