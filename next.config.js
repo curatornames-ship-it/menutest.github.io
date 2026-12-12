@@ -1,10 +1,9 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {
+/** @type {import('next').NextConfig} */\nconst nextConfig = {
   output: 'export',
   trailingSlash: true,
-  // Для GitHub Pages project repository menutest.github.io
-  // на аккаунте curatornames-ship-it нужен basePath
-  basePath: '/menutest.github.io',
+  // basePath только для продакшена (GitHub Pages)
+  // Локально работаем на корневом домене
+  basePath: process.env.NODE_ENV === 'production' ? '/menutest.github.io' : '',
   images: {
     unoptimized: true,
   },
